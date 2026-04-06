@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohan Raj — Premium Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Merriweather:wght@300;400;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; font-family: 'Space Grotesk', sans-serif; }
+* { box-sizing: border-box; }
+
+:root {
+  --bg: #050810;
+  --surface: #0d1225;
+  --card: #141d35;
+  --text: #e8eef8;
+  --text-secondary: #9ca3b8;
+  --primary: #00d4ff;
+  --accent: #ffd700;
+  --accent-purple: #b24eff;
+}
+
+.app-root {
+  height: 100%; width: 100%; overflow-y: auto; overflow-x: hidden;
+  background: linear-gradient(135deg, var(--bg) 0%, #0a0f1a 50%, var(--surface) 100%);
+  color: var(--text);
+}
+
+/* Premium gradient backgrounds */
+.gradient-mesh {
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0,212,255,0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(178,78,255,0.08) 0%, transparent 50%);
+}
+
+.glow-text {
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(0,212,255,0.3));
+}
+
+/* Animated elements */
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+  50% { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Wave divider with animation */
+.wave-divider {
+  position: relative; overflow: hidden; height: 80px;
+  background: var(--surface);
+}
+
+.wave-divider::before {
+  content: ''; position: absolute; bottom: 0; left: 0; width: 200%; height: 80px;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q300 10 600 40 T1200 40 L1200 80 L0 80 Z' fill='%230d1225' opacity='0.6'/%3E%3Cpath d='M0 50 Q300 20 600 50 T1200 50 L1200 80 L0 80 Z' fill='%23141d35' opacity='0.8'/%3E%3C/svg%3E") repeat-x;
+  animation: waveFlow 15s linear infinite;
+}
+
+@keyframes waveFlow { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+/* Premium cards */
+.premium-card {
+  background: linear-gradient(135deg, rgba(20,29,53,0.6), rgba(13,18,37,0.4));
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0,212,255,0.4);
+  box-shadow: 0 20px 60px rgba(0,212,255,0.15);
+}
+
+/* Project cards with accent bar */
+.project-card {
+  background: linear-gradient(135deg, rgba(20,29,53,0.8), rgba(13,18,37,0.5));
+  border: 1px solid rgba(0,212,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-purple), transparent);
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(0,212,255,0.3);
+  box-shadow: 0 25px 60px rgba(0,212,255,0.2);
+}
+
+/* Timeline styling */
+.timeline-container {
+  position: relative;
+  padding-left: 40px;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), var(--accent-purple), transparent);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+
+.timeline-item {
+  margin-bottom: 40px;
+}
+
+/* Skill and achievement tags */
+.skill-tag {
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(178,78,255,0.05));
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.skill-tag:hover {
+  background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(178,78,255,0.1));
+  border-color: rgba(0,212,255,0.4);
+  box-shadow: 0 0 15px rgba(0,212,255,0.2);
+}
+
+/* Straw hat easter egg */
+.easter-egg {
+  display: inline-block;
+  opacity: 0.12;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.easter-egg:hover {
+  opacity: 0.5;
+  transform: scale(1.2) rotate(10deg);
+}
+
+/* Fade-in animations */
+.fade-section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Profile image */
+.profile-circle {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(178,78,255,0.15));
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--primary);
+  box-shadow: 0 0 40px rgba(0,212,255,0.4);
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+.profile-circle::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--primary), var(--accent-purple), var(--primary));
+  opacity: 0.3;
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Scrollbar */
+.app-root::-webkit-scrollbar { width: 8px; }
+.app-root::-webkit-scrollbar-track { background: transparent; }
+.app-root::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary), var(--accent-purple));
+  border-radius: 4px;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--accent); }
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+.serif { font-family: 'Merriweather', serif; }
+
+/* Accent section */
+.accent-section {
+  background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(178,78,255,0.03));
+  border: 1px solid rgba(0,212,255,0.1);
+  border-radius: 20px;
+}
+
+/* Game concept card */
+.game-concept-card {
+  background: linear-gradient(135deg, rgba(20,29,53,0.7), rgba(13,18,37,0.5));
+  border: 1px solid rgba(178,78,255,0.2);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-concept-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(178,78,255,0.1), transparent);
+  border-radius: 50%;
+}
+
+.game-concept-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(178,78,255,0.5);
+  box-shadow: 0 20px 60px rgba(178,78,255,0.15);
+}
+
+/* Achievement badges */
+.achievement-badge {
+  background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(178,78,255,0.08));
+  border: 1px solid rgba(0,212,255,0.2);
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.achievement-badge:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,212,255,0.5);
+  box-shadow: 0 15px 40px rgba(0,212,255,0.2);
+}
+
+/* Navigation */
+nav {
+  backdrop-filter: blur(10px);
+  background: rgba(5, 8, 16, 0.7);
+  border-bottom: 1px solid rgba(0,212,255,0.1);
+}
+
+nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(0,212,255,0.4);
+}
+
+.nav-logo {
+  background: linear-gradient(120deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+/* Contact button */
+.cta-button {
+  background: linear-gradient(120deg, var(--primary), var(--accent-purple));
+  border: none;
+  color: var(--bg);
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 30px rgba(0,212,255,0.3);
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 50px rgba(0,212,255,0.5);
+}
+
+.secondary-button {
+  border: 1px solid rgba(0,212,255,0.3);
+  color: var(--primary);
+  background: transparent;
+  padding: 12px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.secondary-button:hover {
+  background: rgba(0,212,255,0.1);
+  border-color: rgba(0,212,255,0.6);
+  box-shadow: 0 0 20px rgba(0,212,255,0.2);
+}
+
+/* Body and HTML defaults */
+body { box-sizing: border-box; }
+</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-root" id="appRoot"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="nav-logo">
+      MR<span class="easter-egg ml-2" title="Adventure awaits...">☠️</span>
+     </div>
+     <div class="hidden md:flex gap-8 text-sm">
+      <a href="#about" class="transition hover:glow">About</a> <a href="#journey" class="transition hover:glow">Journey</a> <a href="#skills" class="transition hover:glow">Skills</a> <a href="#projects" class="transition hover:glow">Projects</a> <a href="#contact" class="transition hover:glow">Contact</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="gradient-mesh relative flex items-center justify-center text-center px-6 pt-32 pb-20" style="min-height: 100%; position: relative;">
+    <div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle at 50% 50%, rgba(0,212,255,0.1) 0%, transparent 60%);"></div>
+    <div class="fade-section relative z-10">
+     <div class="profile-circle mx-auto mb-12" id="profileCircle" title="Setting sail for adventure...">
+      MR
+     </div>
+     <h1 class="text-6xl md:text-8xl font-800 tracking-tight mb-6 glow-text" id="heroName" style="color: var(--text);">Mohan Raj</h1>
+     <p class="mono text-sm md:text-base mb-6 tracking-widest uppercase" style="color: var(--primary); letter-spacing: 3px;" id="heroTagline">Student · Developer · Designer · Problem Solver</p>
+     <p class="serif text-xl md:text-2xl max-w-2xl mx-auto leading-relaxed mb-12" style="color: var(--text-secondary);" id="heroQuote" title="Luffy energy ✓">"I enjoy solving problems — especially the kind meant to be solved." <span class="easter-egg" title="Dreams don't ever die... 🌟">✨</span></p>
+     <div class="flex flex-wrap justify-center gap-4">
+      <button class="cta-button" onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'});">View Projects</button> <button class="secondary-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'});">Get in Touch</button>
+     </div>
+    </div>
+   </section>
+   <div class="wave-divider"></div><!-- About Section -->
+   <section id="about" class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">About Me</h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="premium-card p-12">
+     <p class="serif text-lg leading-relaxed mb-6" style="color: var(--text-secondary);" id="aboutText">I'm a B.Tech Computer Science student at VIT who's really interested in understanding how systems work and building things from scratch.</p>
+     <p class="serif text-lg leading-relaxed mb-6" style="color: var(--text-secondary);">I enjoy solving logical problems and figuring out efficient ways to approach them. At the same time, I'm also into storytelling — especially through games and movies — which is why I'm exploring game design alongside development.</p>
+     <p class="serif text-lg leading-relaxed" style="color: var(--text-secondary);">I like working on ideas that combine both logic and creativity. Right now, I'm focused on improving my skills, building projects, and learning as much as I can along the way.</p>
+    </div>
+   </section><!-- Journey Section -->
+   <section id="journey" class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">My Journey</h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="timeline-container">
+     <div class="timeline-line"></div>
+     <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="ml-8">
+       <p class="mono text-xs mb-2 uppercase tracking-wider" style="color: var(--primary);">Secondary Education</p>
+       <h3 class="text-2xl font-700 mb-3">Velammal Vidyashram, Surapet</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Built a strong foundation in logical reasoning and analytical thinking. Early curiosity about computers and mathematics began to flourish during these formative years.</p>
+      </div>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="ml-8">
+       <p class="mono text-xs mb-2 uppercase tracking-wider" style="color: var(--primary);">Higher Secondary Education</p>
+       <h3 class="text-2xl font-700 mb-3">Velammal Vidyashram, Surapet</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Deepened interest in science and advanced problem-solving. Secured 97.4 percentile in JEE, demonstrating strong analytical ability and competitive spirit.</p>
+      </div>
+     </div>
+     <div class="timeline-item">
+      <div class="timeline-dot" style="background: linear-gradient(135deg, var(--accent), var(--accent-purple)); box-shadow: 0 0 20px rgba(255,215,0,0.5);"></div>
+      <div class="ml-8">
+       <p class="mono text-xs mb-2 uppercase tracking-wider" style="color: var(--accent);">Currently</p>
+       <h3 class="text-2xl font-700 mb-3">VIT — B.Tech Computer Science</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Exploring software development, game design, and creative problem-solving. Building real-world projects while expanding both technical depth and creative vision.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Game Concepts Section -->
+   <section class="py-24 fade-section accent-section" style="margin: 0 6px;">
+    <div class="max-w-5xl mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Game Design Concepts</h2>
+     <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+     <div class="premium-card p-8 mb-12 border-l-4" style="border-left-color: var(--primary);">
+      <p class="serif text-lg leading-relaxed" style="color: var(--text-secondary);">Beyond the classroom, I'm a creator at heart <span class="easter-egg" title="Just like Luffy — forever dreaming big! 🌟">🎨</span>. I craft immersive worlds, design compelling characters, and build experiences that blur the line between imagination and reality. For me, game design is the ultimate storytelling medium — where code meets creativity, and players become legends.</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="game-concept-card">
+       <div class="text-4xl mb-4">
+        ⚔️
+       </div>
+       <h3 class="text-xl font-700 mb-3" title="Nakama vibes 🏴‍☠️">Nine Realms</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Norse mythology-inspired world with focus on immersive world-building, complex character design, and epic storytelling across interconnected realms.</p>
+       <div class="flex flex-wrap gap-2 mt-4">
+        <span class="skill-tag">World-Building</span> <span class="skill-tag">Character Design</span> <span class="skill-tag">Narrative</span>
+       </div>
+      </div>
+      <div class="game-concept-card">
+       <div class="text-4xl mb-4">
+        🌌
+       </div>
+       <h3 class="text-xl font-700 mb-3" title="Dual existence — much like Luffy's dreams 💭">Soul Verse</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Co-op experience where one player exists in the real world and the other in a soul dimension. Communication and collaboration bridge consciousness and reality.</p>
+       <div class="flex flex-wrap gap-2 mt-4">
+        <span class="skill-tag">Co-op Gameplay</span> <span class="skill-tag">Duality</span> <span class="skill-tag">Innovation</span>
+       </div>
+      </div>
+      <div class="game-concept-card">
+       <div class="text-4xl mb-4">
+        📱
+       </div>
+       <h3 class="text-xl font-700 mb-3" title="Detective work — like uncovering the truth 🔍">Detective Mobile</h3>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Investigation puzzle game exploring a victim's mobile phone. Features realistic 1:1 mobile interface, authentic app interactions, and deeper mystery mechanics.</p>
+       <div class="flex flex-wrap gap-2 mt-4">
+        <span class="skill-tag">Puzzle Design</span> <span class="skill-tag">Mobile UI</span> <span class="skill-tag">Investigation</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Skills &amp; Expertise</h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+     <div class="premium-card p-8">
+      <i data-lucide="code-2" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-4">Programming</h3>
+      <div class="flex flex-wrap gap-2">
+       <span class="skill-tag">C</span> <span class="skill-tag">C++</span> <span class="skill-tag">Python</span> <span class="skill-tag">SQL</span>
+      </div>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="globe" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-4">Web Development</h3>
+      <div class="flex flex-wrap gap-2">
+       <span class="skill-tag">HTML</span> <span class="skill-tag">CSS</span> <span class="skill-tag">Responsive</span>
+      </div>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="wrench" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-4">Tools &amp; Platforms</h3>
+      <div class="flex flex-wrap gap-2">
+       <span class="skill-tag">GitHub</span> <span class="skill-tag">VS Code</span> <span class="skill-tag">Qt Designer</span> <span class="skill-tag">Unity 3D</span>
+      </div>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="zap" style="width: 32px; height: 32px; color: var(--accent); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-4">Core Strengths</h3>
+      <div class="flex flex-wrap gap-2">
+       <span class="skill-tag">Problem Solving</span> <span class="skill-tag">Curious Thinking</span> <span class="skill-tag">Teamwork</span>
+      </div>
+     </div>
+    </div>
+   </section><!-- Areas of Interest -->
+   <section class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Areas of Interest <span class="easter-egg" title="Pursuing knowledge across multiple dimensions... like the One Piece itself! 🗺️">⚡</span></h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+     <div class="premium-card p-8">
+      <i data-lucide="quantum" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-3">Quantum Computing</h3>
+      <p style="color: var(--text-secondary); font-size: 14px;">Exploring the frontier of computational possibilities and quantum mechanics applications in solving complex problems.</p>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="brain" style="width: 32px; height: 32px; color: var(--accent); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-3">Generative AI</h3>
+      <p style="color: var(--text-secondary); font-size: 14px;">Fascinated by AI-driven creativity and the intersection of machine learning with human imagination and storytelling.</p>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="cpu" style="width: 32px; height: 32px; color: var(--accent-purple); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-3">Operating Systems</h3>
+      <p style="color: var(--text-secondary); font-size: 14px;">Deep interest in system architecture, kernel design, and understanding how computers work at the lowest levels.</p>
+     </div>
+     <div class="premium-card p-8">
+      <i data-lucide="joystick-2" style="width: 32px; height: 32px; color: var(--primary); margin-bottom: 16px;"></i>
+      <h3 class="text-lg font-700 mb-3" title="Building worlds where adventures come alive... like the Grand Line! 🏴‍☠️">Game Development</h3>
+      <p style="color: var(--text-secondary); font-size: 14px;">Creating immersive worlds, engaging narratives, and interactive experiences that captivate and inspire players.</p>
+     </div>
+    </div>
+   </section><!-- Languages Section -->
+   <section class="py-24 fade-section accent-section" style="margin: 0 6px;">
+    <div class="max-w-5xl mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Languages <span class="easter-egg" title="Understanding communication like a true explorer... 🌍">🗣️</span></h2>
+     <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="premium-card p-8">
+       <h3 class="text-xl font-700 mb-4" title="Native language ✓">Tamil</h3>
+       <div class="flex items-center gap-3">
+        <div class="w-full bg-rgba(0,212,255,0.2) rounded-full h-2" style="background: rgba(0,212,255,0.2);">
+         <div style="width: 100%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px;"></div>
+        </div><span style="color: var(--accent); font-weight: 700;">Native</span>
+       </div>
+      </div>
+      <div class="premium-card p-8">
+       <h3 class="text-xl font-700 mb-4" title="Fluent ✓">English</h3>
+       <div class="flex items-center gap-3">
+        <div class="w-full bg-rgba(0,212,255,0.2) rounded-full h-2" style="background: rgba(0,212,255,0.2);">
+         <div style="width: 95%; height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 4px;"></div>
+        </div><span style="color: var(--primary); font-weight: 700;">Fluent</span>
+       </div>
+      </div>
+      <div class="premium-card p-8">
+       <h3 class="text-xl font-700 mb-4" title="Currently learning 🌱">Japanese</h3>
+       <div class="flex items-center gap-3">
+        <div class="w-full bg-rgba(0,212,255,0.2) rounded-full h-2" style="background: rgba(0,212,255,0.2);">
+         <div style="width: 35%; height: 100%; background: linear-gradient(90deg, var(--accent-purple), var(--accent)); border-radius: 4px;"></div>
+        </div><span style="color: var(--accent-purple); font-weight: 700; font-size: 14px;">Learning</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="py-24 fade-section" style="background: linear-gradient(180deg, rgba(0,212,255,0.02), transparent);">
+    <div class="max-w-5xl mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Featured Projects</h2>
+     <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="navigation" style="width: 24px; height: 24px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">Shuttle Tracking App</h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">A comprehensive system designed to efficiently track and manage shuttle movement with real-time location updates and intelligent route management.</p>
+      </div>
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="git-branch" style="width: 24px; height: 24px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">AHP Decision Tool</h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Structured decision-making application based on the Analytic Hierarchy Process, enabling logical and systematic evaluation of complex choices.</p>
+      </div>
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="package" style="width: 24px; height: 24px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">Store Management System</h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Comprehensive inventory and operations management system designed for efficient stock tracking and streamlined business operations.</p>
+      </div>
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="pen-tool" style="width: 24px; height: 24px; color: var(--primary); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">Author's Website</h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Custom-built platform enabling authors to publish, showcase, and distribute their creative work to a global audience with professional presentation.</p>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="cpu" style="width: 24px; height: 24px; color: var(--accent); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">Automated Storage <span class="skill-tag" style="padding: 4px 12px;">In Progress</span></h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Currently developing an advanced automation system to streamline storage processes, improve efficiency, and reduce manual operations.</p>
+      </div>
+      <div class="project-card p-8">
+       <div class="flex items-start gap-4 mb-4">
+        <i data-lucide="palette" style="width: 24px; height: 24px; color: var(--accent-purple); flex-shrink: 0; margin-top: 2px;"></i>
+        <div>
+         <h3 class="text-xl font-700">Character Design Concepts</h3>
+        </div>
+       </div>
+       <p class="leading-relaxed" style="color: var(--text-secondary);">Original character designs for game projects, exploring visual identity, armor aesthetics, and realm-specific design language aligned with narrative themes.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Coding Profiles -->
+   <section class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Coding Profiles</h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="flex flex-wrap gap-6">
+     <a href="https://github.com/demohanraj" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[250px] premium-card p-8 hover:scale-105">
+      <div class="flex items-center gap-4 mb-2">
+       <i data-lucide="github" style="width: 28px; height: 28px; color: var(--primary);"></i>
+       <h3 class="text-lg font-700">GitHub</h3>
+      </div><p class="mono" style="color: var(--text-secondary);">demohanraj</p></a> <a href="https://leetcode.com/u/DEMOHANRAJ/" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[250px] premium-card p-8 hover:scale-105">
+      <div class="flex items-center gap-4 mb-2">
+       <i data-lucide="trophy" style="width: 28px; height: 28px; color: var(--accent);"></i>
+       <h3 class="text-lg font-700">LeetCode</h3>
+      </div><p class="mono" style="color: var(--text-secondary);">DEMOHANRAJ</p></a>
+    </div>
+   </section><!-- Achievements -->
+   <section class="py-24 fade-section accent-section" style="margin: 0 6px;">
+    <div class="max-w-5xl mx-auto px-6">
+     <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Achievements</h2>
+     <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="achievement-badge">
+       <div class="text-4xl mb-4">
+        🎯
+       </div>
+       <p class="text-3xl font-800 mb-2" style="color: var(--accent);">97.4%ile</p>
+       <p class="text-sm font-600 mb-2" style="color: var(--text-secondary);">JEE Percentile</p>
+       <p class="text-xs opacity-60">Demonstrated exceptional analytical and problem-solving abilities in competitive engineering exam</p>
+      </div>
+      <div class="achievement-badge">
+       <div class="text-4xl mb-4">
+        🏆
+       </div>
+       <p class="text-3xl font-800 mb-2" style="color: var(--accent);">2nd Rank</p>
+       <p class="text-sm font-600 mb-2" style="color: var(--text-secondary);">Science Olympiad <span class="easter-egg" title="Unlocking scientific knowledge like discovering One Piece secrets! 🔬">🔬</span></p>
+       <p class="text-xs opacity-60">Excelled in comprehensive science competition, showcasing deep conceptual understanding and experimental prowess</p>
+      </div>
+      <div class="achievement-badge">
+       <div class="text-4xl mb-4">
+        🎓
+       </div>
+       <p class="text-3xl font-800 mb-2" style="color: var(--accent);">35% Merit</p>
+       <p class="text-sm font-600 mb-2" style="color: var(--text-secondary);">VIDAT Scholarship</p>
+       <p class="text-xs opacity-60">Awarded in 11th and 12th for consistent academic excellence and outstanding performance</p>
+      </div>
+      <div class="achievement-badge">
+       <div class="text-4xl mb-4">
+        🥇
+       </div>
+       <p class="text-3xl font-800 mb-2" style="color: var(--accent);">Medalist</p>
+       <p class="text-sm font-600 mb-2" style="color: var(--text-secondary);">Abacus Champion <span class="easter-egg" title="Quick calculations like navigating the seas! ⚡">💯</span></p>
+       <p class="text-xs opacity-60">Multiple medals in abacus competitions reflecting strong numerical acumen and mathematical prowess</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="max-w-5xl mx-auto px-6 py-24 fade-section">
+    <h2 class="text-4xl md:text-5xl font-800 mb-4 glow-text" style="color: var(--text);">Contact &amp; Connect <span class="easter-egg" title="Like Luffy calling to his crew... 📢">🔔</span></h2>
+    <div class="w-24 h-1 rounded mb-12" style="background: linear-gradient(90deg, var(--primary), var(--accent-purple));"></div>
+    <div class="premium-card p-12 mb-12">
+     <p class="serif text-lg leading-relaxed mb-8" style="color: var(--text-secondary);">Thank you so much for exploring my portfolio! <span class="easter-egg" title="Your support means everything... nakama! 🤝">✨</span> It means a lot that you took the time to see my work, my journey, and what I'm passionate about.</p>
+     <div class="flex flex-col md:flex-row gap-8">
+      <a href="mailto:demohanraj@gmail.com" class="flex items-start gap-4 group"> <i data-lucide="mail" style="width: 28px; height: 28px; color: var(--primary); flex-shrink: 0; margin-top: 4px;"></i>
+       <div>
+        <p class="mono text-sm mb-2" style="color: var(--text-secondary);">Email</p>
+        <p class="text-lg font-600 group-hover:glow" id="contactEmail">demohanraj@gmail.com</p>
+       </div></a>
+      <div class="flex items-start gap-4">
+       <i data-lucide="phone" style="width: 28px; height: 28px; color: var(--primary); flex-shrink: 0; margin-top: 4px;"></i>
+       <div>
+        <p class="mono text-sm mb-2" style="color: var(--text-secondary);">Phone</p>
+        <p class="text-lg font-600" id="contactPhone">+91 7904418216</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="premium-card p-12 text-center">
+     <p class="text-3xl md:text-4xl font-800 mb-4" style="color: var(--text);" id="closingLine">Let's build something meaningful.</p>
+     <p class="serif text-lg" style="color: var(--text-secondary);">Whether it's a project collaboration, discussion about tech, or just connecting over shared interests — <span class="easter-egg" title="The journey continues... 🏴‍☠️">I'm here!</span></p>
+    </div>
+   </section><!-- Footer -->
+   <footer class="border-t py-12 px-6 text-center" style="border-color: rgba(0,212,255,0.1);">
+    <div class="flex items-center justify-center gap-3 text-sm mb-4" style="color: var(--text-secondary);">
+     <span>© 2025 Mohan Raj</span> <span class="easter-egg" title="The adventure is never over... 🏴‍☠️">·</span> <span class="easter-egg" title="Keep your dreams alive, even if the whole world is against you! 💫">⭐</span>
+    </div>
+    <p class="mono text-xs opacity-40">Crafted with curiosity and code | Always exploring <span class="easter-egg" title="Like searching for the One Piece! 🗺️">⚓</span></p>
+   </footer>
+  </div>
+  <script>
+// Scroll fade-in animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-section').forEach(el => observer.observe(el));
+
+lucide.createIcons();
+
+// Element SDK Configuration
+const defaultConfig = {
+  hero_name: 'Mohan Raj',
+  hero_tagline: 'Student · Developer · Designer · Problem Solver',
+  hero_quote: '"I enjoy solving problems — especially the kind meant to be solved."',
+  about_text: 'Mohan Raj is a B.Tech Computer Science student at Vellore Institute of Technology. He is highly curious about how systems work and enjoys exploring concepts deeply. He has a strong interest in problem-solving, storytelling through games and movies, and continuously improving both technical and creative skills.',
+  contact_email: 'demohanraj@gmail.com',
+  contact_phone: '+91 7904418216',
+  closing_line: 'Let\'s build something meaningful.',
+  background_color: '#050810',
+  text_color: '#e8eef8',
+  primary_color: '#00d4ff',
+  accent_color: '#ffd700',
+  font_family: 'Space Grotesk',
+  font_size: 16
+};
+
+let config = { ...defaultConfig };
+
+function applyConfig(cfg) {
+  const c = { ...defaultConfig, ...cfg };
+  config = c;
+
+  document.documentElement.style.setProperty('--bg', c.background_color);
+  document.documentElement.style.setProperty('--text', c.text_color);
+  document.documentElement.style.setProperty('--primary', c.primary_color);
+  document.documentElement.style.setProperty('--accent', c.accent_color);
+
+  document.getElementById('heroName').textContent = c.hero_name;
+  document.getElementById('heroTagline').textContent = c.hero_tagline;
+  document.getElementById('heroQuote').textContent = c.hero_quote;
+  document.getElementById('aboutText').textContent = c.about_text;
+  document.getElementById('contactEmail').textContent = c.contact_email;
+  document.getElementById('contactPhone').textContent = c.contact_phone;
+  document.getElementById('closingLine').textContent = c.closing_line;
+
+  document.getElementById('appRoot').style.fontFamily = `${c.font_family}, sans-serif`;
+
+  const baseSize = c.font_size;
+  document.querySelectorAll('p, h2, h3, span').forEach(el => {
+    if (!el.closest('nav') && !el.classList.contains('mono')) {
+      // Proportional scaling
+      if (el.tagName === 'H2') el.style.fontSize = `${baseSize * 1.8}px`;
+      else if (el.tagName === 'H3') el.style.fontSize = `${baseSize * 1.2}px`;
+      else if (el.tagName === 'P') el.style.fontSize = `${baseSize}px`;
+    }
+  });
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (cfg) => { applyConfig(cfg); },
+  mapToCapabilities: (cfg) => ({
+    recolorables: [
+      {
+        get: () => cfg.background_color || defaultConfig.background_color,
+        set: (v) => {
+          cfg.background_color = v;
+          window.elementSdk.setConfig({ background_color: v });
+        }
+      },
+      {
+        get: () => cfg.text_color || defaultConfig.text_color,
+        set: (v) => {
+          cfg.text_color = v;
+          window.elementSdk.setConfig({ text_color: v });
+        }
+      },
+      {
+        get: () => cfg.primary_color || defaultConfig.primary_color,
+        set: (v) => {
+          cfg.primary_color = v;
+          window.elementSdk.setConfig({ primary_color: v });
+        }
+      },
+      {
+        get: () => cfg.accent_color || defaultConfig.accent_color,
+        set: (v) => {
+          cfg.accent_color = v;
+          window.elementSdk.setConfig({ accent_color: v });
+        }
+      }
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => cfg.font_family || defaultConfig.font_family,
+      set: (v) => {
+        cfg.font_family = v;
+        window.elementSdk.setConfig({ font_family: v });
+      }
+    },
+    fontSizeable: {
+      get: () => cfg.font_size || defaultConfig.font_size,
+      set: (v) => {
+        cfg.font_size = v;
+        window.elementSdk.setConfig({ font_size: v });
+      }
+    }
+  }),
+  mapToEditPanelValues: (cfg) => new Map([
+    ['hero_name', cfg.hero_name || defaultConfig.hero_name],
+    ['hero_tagline', cfg.hero_tagline || defaultConfig.hero_tagline],
+    ['hero_quote', cfg.hero_quote || defaultConfig.hero_quote],
+    ['about_text', cfg.about_text || defaultConfig.about_text],
+    ['contact_email', cfg.contact_email || defaultConfig.contact_email],
+    ['contact_phone', cfg.contact_phone || defaultConfig.contact_phone],
+    ['closing_line', cfg.closing_line || defaultConfig.closing_line]
+  ])
+});
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e801abc871d58e7',t:'MTc3NTQ3MTI5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
